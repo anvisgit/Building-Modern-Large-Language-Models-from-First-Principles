@@ -1,8 +1,46 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
+import math
+
+=======
 import  math
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
+=======
+import  math
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+<<<<<<< HEAD
+<<<<<<< HEAD
+
+def _rotate_half(x):
+    x1 = x[..., ::2]
+    x2 = x[..., 1::2]
+    return torch.stack((-x2, x1), dim=-1).flatten(-2)
+
+
+def apply_rope(q, k, start_pos: int = 0):
+    """Apply rotary embeddings to q/k tensors shaped [B, H, T, D]."""
+
+    head_dim = q.size(-1)
+    if head_dim % 2 != 0:
+        raise ValueError("RoPE requires an even attention head dimension")
+    pos = torch.arange(start_pos, start_pos + q.size(-2), device=q.device, dtype=q.dtype)
+    inv_freq = 1.0 / (10000 ** (torch.arange(0, head_dim, 2, device=q.device, dtype=q.dtype) / head_dim))
+    freqs = torch.outer(pos, inv_freq)
+    emb = torch.repeat_interleave(freqs, repeats=2, dim=-1)[None, None, :, :]
+    cos = emb.cos()
+    sin = emb.sin()
+    return (q * cos) + (_rotate_half(q) * sin), (k * cos) + (_rotate_half(k) * sin)
+
+
+def tiled_causal_attention(q, k, v, tile_size: int = 64):
+    """FlashAttention-style online softmax in plain PyTorch, for study/profiling."""
+=======
+=======
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
 def _rotate_half(x):
     x1=x[...,::2]
     x2=x[...,1::2]
@@ -20,6 +58,10 @@ def apply_rope(q,k,start,int=0):
     return (q * emb.cos) + (_rotate_half(q) * emb.sin), (k * emb.cos) + (_rotate_half(k) * emb.sin)
 
 def tiled_causal_attention(q, k, v, tile_size: int = 64):
+<<<<<<< HEAD
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
+=======
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
 
     batch, heads, seq_len, head_dim = q.shape
     scale = 1.0 / math.sqrt(head_dim)
@@ -45,8 +87,29 @@ def tiled_causal_attention(q, k, v, tile_size: int = 64):
         row_l = new_l
     return out
 
+<<<<<<< HEAD
+<<<<<<< HEAD
+
+class CausalSelfAttention(nn.Module):
+    """Multi-head causal self-attention written from matrix ops."""
+
+    def __init__(
+        self,
+        n_embd: int,
+        n_head: int,
+        block_size: int,
+        dropout: float,
+        pos_encoding: str = "learned",
+        attention_impl: str = "naive",
+    ):
+=======
 class CausalSelfAttention(nn.Module):
     def __init__(self,n_embd: int,n_head: int,block_size: int,dropout: float,pos_encoding: str = "learned",attention_impl: str = "naive",):
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
+=======
+class CausalSelfAttention(nn.Module):
+    def __init__(self,n_embd: int,n_head: int,block_size: int,dropout: float,pos_encoding: str = "learned",attention_impl: str = "naive",):
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
         super().__init__()
         if n_embd % n_head != 0:
             raise ValueError("n_embd must be divisible by n_head")
@@ -91,6 +154,13 @@ class CausalSelfAttention(nn.Module):
         if need_weights:
             return y, attn
         return y
+<<<<<<< HEAD
+<<<<<<< HEAD
+
+=======
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
+=======
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
     def forward_kv(self, x: torch.Tensor, past_k=None, past_v=None, start_pos: int = 0):
         batch, seq_len, n_embd = x.shape
         q, k, v = self._split_qkv(x, start_pos=start_pos)
@@ -111,7 +181,16 @@ class CausalSelfAttention(nn.Module):
         y = y.transpose(1, 2).contiguous().view(batch, seq_len, n_embd)
         y = self.resid_drop(self.proj(y))
         return y, k_all, v_all
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
 
 
 
 
+<<<<<<< HEAD
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6
+=======
+>>>>>>> f0cc4b9ac7e5d6cf5aad0a28b4e6b6e95a67ecd6

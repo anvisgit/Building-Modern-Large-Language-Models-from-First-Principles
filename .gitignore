@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.pt
+experiments/**/*.csv
+data/*.txt
+
