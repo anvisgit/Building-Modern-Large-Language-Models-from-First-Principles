@@ -12,7 +12,7 @@ dir experiments\corpus_earlystop
 python -m inference.generate --checkpoint experiments\corpus_earlystop\<checkpoint_filename>.pt --prompt "I believe" --max-new-tokens 300
 ```
 
-The only real unknown left is what `train.loop` names its saved checkpoint — the `dir` command in step 7 will show you the actual filename to plug in.
+
 Learning Steps:
 ```{'step': 0, 'train_loss': 4.402637004852295, 'val_loss': 4.413659572601318, 'lr': 2.9999999999999997e-06, 'ms_per_step': 10.168968999932986}
 {'step': 100, 'train_loss': 2.449876308441162, 'val_loss': 2.5734505653381348, 'lr': 0.0003, 'ms_per_step': 985.5595820001327}
@@ -30,6 +30,7 @@ Learning Steps:
 ```
 
 Analysis & Future Work:
+
 The initial configuration specified `--max-steps 10000`, a choice that, in retrospect, assumed more compute time is a substitute for having enough data — a common enough error, if not a particularly instructive one. The run proceeded through 8000 logged steps before the validation curve made the underlying problem impossible to ignore: val loss reached its minimum (~2.12) at step ~1,100 and rose monotonically thereafter, closing at 4.43 — nearly double its best value — while train loss continued its unbroken descent toward 0.048. This is not a subtle signal. It is the textbook definition of a model transitioning from learning to rote memorization of a ten-post, 44,000-character corpus, and it was visible in the logs the entire time, which I mention only because it was.
 
 The correction was to cap training at `--max-steps 1200`, with more frequent evaluation, so the run would terminate somewhere near the generalization optimum rather than 6,800 steps past it. This is not a sophisticated fix. It is the first thing one checks when a loss curve inverts.
