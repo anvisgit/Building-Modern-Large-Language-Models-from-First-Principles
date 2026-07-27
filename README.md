@@ -1,10 +1,3 @@
-# nanoGPT-plus
-
-One incremental codebase for understanding decoder-only language models, modern block swaps, training dynamics, inference paths, efficient adaptation, and a small MoE extension.
-
-See [REPORT.md](REPORT.md) for the full phase-by-phase project report and verification notes.
-
-## Status
 
 This repository implements all six requested phases as a compact research/learning lab. It is designed to run on a tiny smoke corpus for fast validation, then scale to a larger text corpus when you are ready to collect real ablation results.
 
