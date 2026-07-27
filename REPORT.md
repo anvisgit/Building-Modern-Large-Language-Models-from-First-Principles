@@ -1,8 +1,4 @@
-# nanoGPT-plus Project Report
-
-## Executive Summary
-
-`nanoGPT-plus` is an educational, end-to-end decoder-only transformer codebase that incrementally implements the core mechanisms behind modern GPT-style language models. The project is intentionally small enough to run smoke tests on CPU, while still exposing the real machinery: causal attention, RoPE, RMSNorm, SwiGLU, custom AdamW, manual loss scaling, KV caching, tiled attention, LoRA, quantization, and Switch-style MoE.
+ end-to-end decoder-only transformer codebase that incrementally implements the core mechanisms behind modern GPT-style language models. The project is intentionally small enough to run smoke tests on CPU, while still exposing the real machinery: causal attention, RoPE, RMSNorm, SwiGLU, custom AdamW, manual loss scaling, KV caching, tiled attention, LoRA, quantization, and Switch-style MoE.
 
 The goal is not to beat a production language model. The goal is to make each mechanism inspectable, swappable, benchmarkable, and experimentally verifiable.
 
